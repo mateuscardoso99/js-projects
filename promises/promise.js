@@ -1,3 +1,117 @@
+async function getCursosConcluidos() {
+    let cursos = getStorageData("ctConcluidos");
+    if (cursos === null) {
+        cursos = await getJSON("/estudantil/requerimentodispensa/verticaliza/cursosConcluidos.json");
+        setStorageData("ctConcluidos", cursos);
+    }
+    cursosInternos.value = cursos;
+}
+function getJSON(url) {
+    return new Promise((resolve, reject) => {
+        $.getJSON(url)
+            .done(resolve)
+            .fail(reject);
+    });
+}
+// O que acontece por trás dos panos:
+
+// 1. Quando você escreve: new Promise((resolve, reject) => {...})
+// É como se o JavaScript fizesse isso:
+
+function criarPromise() {
+    let resolve, reject;  // JavaScript cria estas variáveis
+    
+    const promise = {
+        then: function(callback) {
+            // Armazena o callback para chamar depois
+            this.successCallback = callback;
+            return this;
+        },
+        catch: function(callback) {
+            // Armazena o callback de erro
+            this.errorCallback = callback;
+            return this;
+        }
+    };
+    
+    // JavaScript define as funções
+    resolve = function(valor) {
+        promise.successCallback && promise.successCallback(valor);
+    };
+    
+    reject = function(erro) {
+        promise.errorCallback && promise.errorCallback(erro);
+    };
+    
+    return {
+        promise,
+        resolve,
+        reject
+    };
+}
+
+// 2. No seu getJSON:
+function getJSON(url) {
+    const { promise, resolve, reject } = criarPromise();
+    
+    $.getJSON(url)
+        .done(resolve)   // Agora resolve é uma função real
+        .fail(reject);   // reject também é uma função real
+    
+    return promise;
+}
+
+// 3. No seu await:
+cursos = await getJSON(url);
+// O await automaticamente registra um callback no .then()
+// e pausa a execução até resolve() ser chamado
+
+// Exemplo completo mostrando os dois cenários usando await e try catch
+// Promise que rejeita
+function getJSON(url) {
+    return new Promise((resolve, reject) => {
+        $.getJSON(url)
+            .done(resolve)
+            .fail(reject);  // Se falhar, chama reject(erro)
+    });
+}
+
+// CENÁRIO 1: Usando try/catch (com await)
+async function buscarComAwait() {
+    try {
+        const dados = await getJSON("url-invalida");
+        console.log('Não vai chegar aqui');
+    } catch (erro) {
+        console.log('Erro no try/catch:', erro.message);
+    }
+}
+
+// CENÁRIO 2: Usando .catch()
+function buscarComThen() {
+    getJSON("url-invalida")
+        .then(dados => {
+            console.log('Não vai chegar aqui');
+        })
+        .catch(erro => {
+            console.log('Erro no .catch():', erro.message);
+        });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //PROMISES SÃO FUNCIONALIDADES DO JAVASCRIPT PARA GERENCIAR
 // A PARTE ASSÍNCRONA DA LINGUAGEM
 
