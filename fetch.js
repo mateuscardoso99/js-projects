@@ -1,3 +1,160 @@
+//fetch() retorna uma Promise. Uma Promise é um objeto que representa uma operação assíncrona que pode: Resolver (sucesso) Rejeitar (falha)
+//await só funciona com Promises! O await pausa a execução até que a Promise seja resolvida.
+
+// Todas essas formas são equivalentes:
+const response1 = await fetch(url);  // Mais limpo
+const response2 = await new Promise((resolve) => fetch(url).then(resolve));  // Redundante
+const response3 = await fetch(url).then(res => res);  // Redundante
+
+// Funciona mas é redundante
+async function func() {
+  const data = await fetch(url).then((response) => data = response);
+  return data;  // O .then() dentro é desnecessário
+}
+
+
+
+//isto aqui Retorna uma Promise
+function func() {
+  return fetch(url).then((response) => response);
+}
+func();  // ao chamar func(), o código continua executando imediatamente!
+console.log("Isso executa antes da resposta chegar!");
+
+// Para esperar, você precisa:
+await func();  // Agora espera a Promise resolver, mas a func() precisa ser async
+// ou
+func().then(data => console.log(data));
+
+
+
+
+//Preciso usar async se uso .then()?
+//Não! .then() funciona em funções normais. O async/await é apenas uma sintaxe alternativa:
+// Sem async (usa .then)
+function func() {
+  return fetch(url).then(response => response.json());
+}
+func().then(data => console.log(data));
+
+// Com async (usa await)
+async function func() {
+  const response = await fetch(url);
+  return response.json();
+}
+const r = await func();
+
+
+
+
+
+// Melhor prática com async/await:
+async function getData() {
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Erro:', error);
+    throw error;  // Propaga o erro
+  }
+}
+// Uso:
+const dados = await getData();  // Espera os dados, O código após uma chamada assíncrona não espera, a menos que você use await ou .then()
+console.log(dados);
+// OU chamar ela sem await:
+getData().then(dados => console.log(dados));
+
+
+// NÃO espera - executa imediatamente
+fetch(url);
+console.log("Executa antes da resposta!");
+
+// ESPERA com await
+await fetch(url);
+console.log("Executa depois da resposta!");
+
+// "ESPERA" com .then()
+fetch(url).then(() => {
+    console.log("Executa depois da resposta!");
+});
+console.log("Este executa antes do .then()!");
+//Com .then(), apenas o código DENTRO do .then() espera. O código fora continua executando normalmente.
+
+
+
+
+
+
+
+// INVÁLIDO - Promise.resolve não aceita função como argumento
+Promise.resolve(() => fetch(url));  // Retorna a função, não executa
+// VÁLIDO - Promise.resolve com valor direto
+Promise.resolve(valor);
+// VÁLIDO - Promise.resolve com Promise
+Promise.resolve(fetch(url));  // Retorna a própria promise
+
+return this.fetchMarcadores(this._idDocumento)
+    .then(itens => {
+        // Processamento...
+        const lis = [];
+        // ... código de ordenação ...
+        
+        // Atualiza o DOM...
+        ul.innerHTML = "";
+        lis.forEach((li) => ul.append(li));
+        
+        // Retorna Promise.resolve(itens)
+        // Isso permite que o PRÓXIMO .then() receba 'itens'
+        return Promise.resolve(itens); //poderia ser apensa return itens; o .then() já retorna Promise
+    })
+    .then(itens => {
+        // Recebe 'itens' do .then() anterior
+        let input = this.querySelector("input.marcadores_search");
+        el.filter(input.value);
+        
+        // Novamente retorna como Promise
+        return Promise.resolve(itens);
+    })
+    .catch(reason => {
+        // Captura qualquer erro
+        ul.innerHTML = "";
+        alert(`Falha ao buscar marcadores: ${reason}`);
+    });
+
+
+//Quando Promise.resolve() é realmente útil?
+// 1. Quando você precisa garantir que algo seja uma Promise
+function getData() {
+    if (cache.has('data')) {
+        return Promise.resolve(cache.get('data'));  // Garante Promise
+    }
+    return fetch(url);  // Já é Promise
+}
+
+// 2. Para iniciar uma cadeia de promises
+Promise.resolve()
+    .then(() => primeiraTarefa())
+    .then(() => segundaTarefa())
+    .catch(erro => console.error(erro));
+
+// 3. Para converter valores em promises
+const valor = 42;
+Promise.resolve(valor).then(v => console.log(v));  // Funciona
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // A API fetch provê ao navegador uma interface para a execução de requisições HTTP através de Promises.
 
 // then - permite definir o bloco executado mediante o cumprimento de uma promise retornando um objeto do tipo Response.
