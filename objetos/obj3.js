@@ -69,12 +69,12 @@ console.log(Object.values(usuario))//mostra os valores do objeto
 
 
 //PERCORRER OBJETO ATRAVÉS DO FOR:
-var propriedades = Object.keys(usuario)//pegando o total de propriedades
-    for(let i=0; i<propriedades.length; i++){
-        console.log(usuario[propriedades[i]])
+var chaves = Object.keys(usuario)//pegando o array de chaves
+    for(let i=0; i<chaves.length; i++){
+        console.log(usuario[chaves[i]])
     }
     //outra forma:
-    for(var valores of propriedades){
+    for(var valores of chaves){
         console.log(usuario[valores])
     }
     //outra forma:
@@ -85,3 +85,19 @@ var propriedades = Object.keys(usuario)//pegando o total de propriedades
 //o método hasOwnProperty() faz com que seja mostrado somente propriedades
 //nativas do objeto, propriedades herdadas, ou que não são nativas são ignoradas
     }
+
+
+
+//VERIFICANDO SE PRORPRIEDADE EXISTE:
+let user = { name: "John", age: 30 };
+
+alert( "age" in user ); // true
+alert( "blabla" in user ); // false
+
+
+
+
+
+
+
+
