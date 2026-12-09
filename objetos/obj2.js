@@ -10,7 +10,12 @@ var objeto = {digaOi(nome){
 }
 console.log(objeto.digaOi("joao"))
 
-
+//ACESSANDO PROPRIEDADES
+let obj = {
+   nome: 'joao'
+}
+console.log(obg.nome)//joao
+console.log(obg['nome'])//joao
 
 
 //PASSANDO VARIÁVEL PRA DENTRO DO OBJETO:
@@ -59,7 +64,7 @@ let dados = {
     nome: 'paulo',
     [variavel]: 'uruguai'
 }
-console.log(dados)
+console.log(dados)//{nome: 'paulo', pais: 'uruguai'}
 
 
 
