@@ -1,3 +1,7 @@
+//CRIANDO UM OBJETO: 
+let user = new Object(); // "object constructor" syntax
+let user = {};  // "object literal" syntax
+
 //DECLARANDO UM OBJETO:
 let pessoa = {nome:"joao",sexo:"masculino",idade:46,peso:85.4,engordar(parametro=0){
         console.log("engordou!")
